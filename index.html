@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Accelerators</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+   font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background: #fff;
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  
+  gap: 20px;
+  background: white;
+}
+
+
+
+.search-box input {
+  padding: 10px 15px;
+  width: 260px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  font-weight: 700;
+}
+
+.auth-btns button {
+  margin-left: 10px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.login-btn {
+  background: #1a7f37;
+  color: white;
+}
+
+.signup-btn {
+  background: #198754;
+  color: white;
+}
+hr{
+  background-color: black;
+}
+
+/* MODAL */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+    z-index: 9999;
+}
+
+.modal {
+  background: #0b63a3;
+  width: 900px;
+  border-radius: 20px;
+  display: flex;
+  color: white;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal-left {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-left img {
+  width: 80%;
+}
+
+.modal-right {
+  width: 60%;
+  padding: 50px;
+}
+
+.modal-right h2 {
+  margin-bottom: 20px;
+}
+
+.modal-right input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+}
+
+.green-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1a7f37;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  margin-bottom: 20px;
+}
+
+.divider {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social img {
+  width: 40px;
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.switch {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.switch span {
+  color: #4fd1c5;
+  cursor: pointer;
+}
+
+#signupForm {
+  display: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .modal {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .modal-left {
+    display: none;
+  }
+
+  .modal-right {
+    width: 100%;
+  }
+
+  nav {
+    display: none;
+  }
+}
+.hero {
+  min-height: 100vh;
+  background: #3a9bdc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 80px;
+  overflow: hidden;
+}
+
+/* LEFT CONTENT */
+.hero-content {
+  max-width: 600px;
+  color: #fff;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* BUTTON */
+.cta-btn {
+  background: #1f7a3f;
+  color: #fff;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #166a34;
+}
+
+/* RIGHT IMAGE */
+.hero-image {
+  position: relative;
+  width: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 360px;
+  position: relative;
+  z-index: 2;
+}
+
+/* GREEN ARC SHAPE */
+.green-arc {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 70px solid #1f7a3f;
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  transform: rotate(-45deg);
+  z-index: 1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 60px 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-image {
+    width: 320px;
+  }
+
+  .green-arc {
+    width: 320px;
+    height: 320px;
+    border-width: 55px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .cta-btn {
+    width: 100%;
+  }
+}
+
+.career-section {
+  padding: 40px 20px;
+}
+
+.career-section h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.career-section p {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.slider-wrapper {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.slider-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  will-change: transform;
+}
+
+.card {
+  min-width: 300px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 16px;
+  flex-shrink: 0;
+}
+
+.image-box {
+  background: #3aa0df;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.image-box img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 16px 0 10px;
+  font-size: 18px;
+}
+
+.meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #444;
+}
+
+.meta span {
+  border: 1px solid #ccc;
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .card {
+    min-width: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .career-section h2 {
+    font-size: 22px;
+  }
+}
+.learners-section {
+  background: #005f9e;
+  padding: 50px 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.learners-section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.learners-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.learners-slider {
+  overflow: hidden;
+}
+
+.learners-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s ease;
+}
+
+.course-card {
+  background: #fff;
+  min-width: calc(100% / 3 - 14px);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.course-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.course-card h3 {
+  font-size: 14px;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.course-card p {
+  font-size: 12px;
+  color: #666;
+}
+
+.rating {
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.price del {
+  color: #888;
+  margin-left: 5px;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 8px;
+  background: #1a7f37;
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Arrows */
+.nav-btn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: #fff;
+  border: none;
+  font-size: 22px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.nav-btn.left { left: -10px; }
+.nav-btn.right { right: -10px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .course-card { min-width: 50%; }
+}
+
+@media (max-width: 600px) {
+  .course-card { min-width: 100%; }
+}
+.search-section {
+  padding: 60px 20px;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.search-section h2 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+/* Search bar */
+.search-box {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #ccc;
+  border-radius: 40px;
+  padding: 14px 20px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 16px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.search-icon {
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+/* Tags */
+.popular-tags {
+  margin: 25px 0 40px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-weight: 500;
+}
+
+.tag {
+  background: #1a7f37;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Info card */
+.info-card {
+  max-width: 1100px;
+  margin: auto;
+  border: 1.5px solid #333;
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.info-text {
+  max-width: 55%;
+  text-align: left;
+  font-size: 18px;
+}
+
+.info-image {
+  position: relative;
+  width: 280px;
+}
+
+.info-image img {
+  width: 200px;
+  position: relative;
+  z-index: 2;
+}
+
+.green-shape {
+  position: absolute;
+  right: -10px;
+  top: 20px;
+  width: 200px;
+  height: 280px;
+  background: #1a7f37;
+  border-radius: 100% 0 0 100%;
+  z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .info-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-text {
+    max-width: 100%;
+  }
+}
+
+.pricing-section {
+  background: #005f9e;
+  padding: 70px 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.pricing-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.pricing-card {
+  background: #005f9e;
+  width:400px;
+  color: #fff;
+  padding: 30px 25px;
+  border-radius: 4px;
+}
+
+.pricing-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 15px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.price span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.small-text {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.primary-btn {
+  background: #1a7f37;
+  border: none;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.cancel-text {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  margin: 20px 0;
+}
+
+.pricing-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.pricing-card li {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+  position: relative;
+  padding-left: 22px;
+}
+
+.pricing-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .pricing-container {
+    grid-template-columns: 1fr;
+  }
+}
+.testimonial-section {
+  background: #38c976;
+  padding: 60px 30px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.testimonial-section h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+
+.testimonial-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.testimonial-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  background: #1a7f37;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 18px;
+}
+
+.testimonial-card a {
+  color: #005f9e;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .testimonial-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonial-container {
+    grid-template-columns: 1fr;
+  }
+}
+.footer {
+  background: #187a3a;
+  padding: 60px 30px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.footer-container {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 40px;
+}
+
+.footer-col h4 {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  color: #e6f2ea;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .footer-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+  </style>
+</head>
+<body>
+ <header class="navbar">
+  <div class="logo" onclick="goTo('index.html')">
+    <img src="Course learning platform/logo.png" style="width: 100px;">
+  </div>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search courses">
+  </div>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="live.html">Live Learning</a>
+    <a href="plans.html">Plans & Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="auth-btns">
+    <button class="login-btn" onclick="openLogin()">Log In</button>
+    <button class="signup-btn" onclick="openSignup()">Sign Up</button>
+  </div>
+</header><hr>
+
+<!-- MODAL -->
+<div class="overlay" id="authModal">
+  <div class="modal">
+    <span class="close" onclick="closeModal()">✕</span>
+
+    <!-- LEFT -->
+    <div class="modal-left">
+      <img src="https://cdn-icons-png.flaticon.com/512/219/219986.png" alt="">
+    </div>
+
+    <!-- RIGHT -->
+    <div class="modal-right">
+
+      <!-- LOGIN -->
+      <div id="loginForm">
+        <h2>Log in to continue your learning journey</h2>
+        <input type="email" placeholder="Enter email id">
+        <button class="green-btn">Continue With Mail</button>
+
+        <div class="divider">Other Log in Options</div>
+
+        <div class="social">
+          <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+          <img src="https://cdn-icons-png.flaticon.com/512/831/831276.png">
+        </div>
+
+        <p class="switch">
+          Don’t Have an account?
+          <span onclick="switchToSignup()">Sign Up</span>
+        </p>
+      </div>
+
+      <!-- SIGNUP -->
+      <div id="signupForm">
+        <h2>Sign in to continue your learning journey</h2>
+        <input type="text" placeholder="Enter First Name">
+        <input type="text" placeholder="Enter Last Name">
+        <input type="email" placeholder="Enter email id">
+        <button class="green-btn">Sign In</button>
+
+        <p class="switch">
+          Already have an account?
+          <span onclick="switchToLogin()">Log In</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+  const modal = document.getElementById("authModal");
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+
+function openLogin() {
+  modal.style.display = "flex";
+  loginForm.style.display = "block";
+  signupForm.style.display = "none";
+}
+
+function openSignup() {
+  modal.style.display = "flex";
+  loginForm.style.display = "none";
+  signupForm.style.display = "block";
+}
+
+function closeModal() {
+  modal.style.display = "none";
+}
+
+function switchToSignup() {
+  loginForm.style.display = "none";
+  signupForm.style.display = "block";
+}
+
+function switchToLogin() {
+  signupForm.style.display = "none";
+  loginForm.style.display = "block";
+}
+
+function goTo(page) {
+  window.location.href = page;
+}
+
+</script>
+<section class="hero">
+  <div class="hero-content">
+    <h1>
+      Achieve your career goals<br>
+      with Webwave
+    </h1>
+
+    <p>
+      Subscribe to build job-ready skills from world-class institutions.<br>
+      <strong>₹4,975/month</strong>, cancel anytime
+    </p>
+
+    <button class="cta-btn">Start 7 day free trail</button>
+  </div>
+
+  <div class="hero-image">
+    <div class="green-arc"></div>
+    <img src="Course learning platform/profeesional.png" alt="Professional Woman">
+  </div>
+</section>
+<section class="career-section">
+  <h2>Ready to reimagine your career?</h2>
+  <p>Get the skills and real-world experience employers want with Career Accelerators</p>
+
+  <div class="slider-wrapper">
+    <div class="slider-track" id="sliderTrack">
+
+      <!-- CARD 1 -->
+      <div class="card">
+        <div class="image-box">
+          <img src="Course learning platform/digital marketer.jpg" />
+        </div>
+        <h3>Data Scientist</h3>
+        <div class="meta">
+          ⭐ 4.7
+          <span>468k rating</span>
+          <span>30.5 total hours</span>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card">
+        <div class="image-box">
+          <img src="Course learning platform/dats.png" />
+        </div>
+        <h3>Chat GPT</h3>
+        <div class="meta">
+          ⭐ 4.7
+          <span>468k rating</span>
+          <span>30.5 total hours</span>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card">
+        <div class="image-box">
+          <img src="Course learning platform/digital marketer.jpg" />
+        </div>
+        <h3>Full Stack Developer</h3>
+        <div class="meta">
+          ⭐ 4.7
+          <span>468k rating</span>
+          <span>30.5 total hours</span>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="card">
+        <div class="image-box">
+          <img src="Course learning platform/dats.png" />
+        </div>
+        <h3>AI Engineer</h3>
+        <div class="meta">
+          ⭐ 4.7
+          <span>468k rating</span>
+          <span>30.5 total hours</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+    const track = document.getElementById("sliderTrack");
+
+// duplicate cards for infinite loop
+track.innerHTML += track.innerHTML;
+
+let scrollPosition = 0;
+const speed = 0.5; // scroll speed
+
+function autoScroll() {
+  scrollPosition += speed;
+
+  // when half scrolled → reset
+  if (scrollPosition >= track.scrollWidth / 2) {
+    scrollPosition = 0;
+  }
+
+  track.style.transform = `translateX(-${scrollPosition}px)`;
+  requestAnimationFrame(autoScroll);
+}
+
+autoScroll();
+
+</script>
+<section class="learners-section">
+  <h2>Learners are viewing</h2>
+
+  <div class="learners-wrapper">
+    <button class="nav-btn left" id="prevBtn">&#10094;</button>
+
+    <div class="learners-slider">
+      <div class="learners-track" id="learnersTrack">
+
+        <!-- CARD 1 -->
+        <div class="course-card">
+          <img src="Course learning platform/python.jpg">
+          <h3>100 days of code: The complete python pro bootcamp</h3>
+          <p>Dr. Anjel, Developer and lead instructor</p>
+          <div class="rating">4.7 ⭐⭐⭐⭐⭐ <span>(378,181)</span></div>
+          <div class="price">₹539 <del>₹3,219</del></div>
+          <span class="badge">Best seller</span>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="course-card">
+          <img src="Course learning platform/fullstack.png">
+          <h3>Complete Full stack web development bootcamp</h3>
+          <p>Dr. Anjel, Developer and lead instructor</p>
+          <div class="rating">4.7 ⭐⭐⭐⭐⭐ <span>(378,181)</span></div>
+          <div class="price">₹519 <del>₹3,109</del></div>
+          <span class="badge">Best seller</span>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="course-card">
+          <img src="Course learning platform/data.jpg">
+          <h3>60 Days data analytics - Full courses bootcamp</h3>
+          <p>Dr. Anjel, Developer and lead instructor</p>
+          <div class="rating">4.7 ⭐⭐⭐⭐⭐ <span>(378,181)</span></div>
+          <div class="price">₹450 <del>₹2,120</del></div>
+          <span class="badge">Best seller</span>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="course-card">
+          <img src="Course learning platform/busy.jpg">
+          <h3>Business analytics for developers</h3>
+          <p>Dr. Anjel, Developer and lead instructor</p>
+          <div class="rating">4.7 ⭐⭐⭐⭐⭐ <span>(378,181)</span></div>
+          <div class="price">₹2000 <del>₹4,500</del></div>
+          <span class="badge">Popular</span>
+        </div>
+
+        <div class="course-card">
+          <img src="Course learning platform/ai.jpg">
+          <h3>Ai technology full cover solution 100days bootcamp</h3>
+          <p>Dr. Anjel, Developer and lead instructor</p>
+          <div class="rating">4.7 ⭐⭐⭐⭐⭐ <span>(378,181)</span></div>
+          <div class="price">₹2000 <del>₹4,500</del></div>
+          <span class="badge">Popular</span>
+        </div>
+
+        <div class="course-card">
+          <img src="Course learning platform/Python-vs-Java.png">
+          <h3>Fullstack of java and python course,90 days bootcamp</h3>
+          <p>Dr. Anjel, Developer and lead instructor</p>
+          <div class="rating">4.7 ⭐⭐⭐⭐⭐ <span>(378,181)</span></div>
+          <div class="price">₹2000 <del>₹4,500</del></div>
+          <span class="badge">Popular</span>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="nav-btn right" id="nextBtn">&#10095;</button>
+  </div>
+</section>
+<script>
+   
+document.addEventListener("DOMContentLoaded", function () {
+
+  const track = document.getElementById("learnersTrack");
+  const next = document.getElementById("nextBtn");
+  const prev = document.getElementById("prevBtn");
+
+  let index = 0;
+
+  function updateSlider() {
+    const cardWidth = track.children[0].offsetWidth + 20;
+    track.style.transform = `translateX(-${index * cardWidth}px)`;
+  }
+
+  next.onclick = () => {
+    if (index < track.children.length - 3) {
+      index += 3;
+      updateSlider();
+    }
+  };
+
+  prev.onclick = () => {
+    if (index > 0) {
+      index -= 3;
+      updateSlider();
+    }
+  };
+
+});
+
+
+</script>
+<section class="search-section">
+  <h2>Search 10,000+ learning programs</h2>
+
+  <!-- Search bar -->
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="e.g machine learning" />
+  </div>
+
+  <!-- Popular tags -->
+  <div class="popular-tags">
+    <span class="label">Popular</span>
+    <span class="tag">Artificial Intelligence</span>
+    <span class="tag">Business</span>
+    <span class="tag">Data science</span>
+    <span class="tag">Health</span>
+  </div>
+
+  <!-- Info card -->
+  <div class="info-card">
+    <div class="info-text">
+      <p>
+        <strong>77%</strong> of learners report career benefits, like landing a
+        new job, earning a promotion, gaining applicable skills, and more.<sup>1</sup>
+      </p>
+    </div>
+
+    <div class="info-image">
+      <div class="green-shape"></div>
+      <img src="Course learning platform/whitetees.png" />
+    </div>
+  </div>
+</section>
+<section class="pricing-section">
+  <div class="pricing-container">
+
+    <!-- CARD 1 -->
+    <div class="pricing-card">
+      <h3>Single learning program</h3>
+      <p class="subtitle">
+        Learn a single topic or skill and earn a credential
+      </p>
+
+      <p class="price">
+        ₹4,299 - ₹6,399 <span>/ month</span>
+      </p>
+
+      <p class="small-text">
+        Visit an individual course or Specialization page to purchase.
+      </p>
+
+      <hr>
+
+      <ul>
+        <li>Access all courses within the learning program</li>
+        <li>Earn a certificate upon completion after your trial ends</li>
+      </ul>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="pricing-card">
+      <h3>Coursera Plus Monthly</h3>
+      <p class="subtitle">
+        Complete multiple courses and earn credentials in the short term
+      </p>
+
+      <p class="price">
+        ₹6,259 <span>/ month</span>
+      </p>
+
+      <button class="primary-btn">Start 7 day - Free trial</button>
+      <p class="cancel-text">Cancel anytime</p>
+
+      <hr>
+
+      <ul>
+        <li>Access 10,000+ courses and Specializations from 170+ leading companies and universities</li>
+        <li>Learn job-relevant skills with 1,000+ applied projects and hands-on labs</li>
+        <li>Choose from more than 15 Professional Certificate programs</li>
+      </ul>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="pricing-card">
+      <h3>Coursera Plus Annual</h3>
+      <p class="subtitle">
+        Combine flexibility and savings with long-term learning goals
+      </p>
+
+      <p class="price">
+        ₹36,599 <span>/ year</span>
+      </p>
+
+      <button class="primary-btn">Try Annual</button>
+      <p class="cancel-text">14-day money-back guarantee</p>
+
+      <hr>
+
+      <ul>
+        <li>Everything included in the monthly plan, plus:</li>
+        <li>Save when you pay up front for the year</li>
+        <li>Enjoy maximum flexibility to learn at your own pace</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+<section class="testimonial-section">
+  <h2>See what others are achieving through learning</h2>
+
+  <div class="testimonial-container">
+
+    <!-- Card 1 -->
+    <div class="testimonial-card">
+      <div class="user">
+        <span class="avatar">DS</span>
+        <strong>Diksha</strong>
+      </div>
+      <p>
+        Because of this course I was able to clear my two interviews...
+        Thanks for making such wonderful content.
+      </p>
+      <a href="#">View this java course ➜</a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="testimonial-card">
+      <div class="user">
+        <span class="avatar">S</span>
+        <strong>Sneka</strong>
+      </div>
+      <p>
+        I would highly recommend this Web Development Bootcamp to anyone
+        interested in pursuing a career in web development or looking to
+        enhance their skills in this field.
+      </p>
+      <a href="#">View this web development ➜</a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="testimonial-card">
+      <div class="user">
+        <span class="avatar">AK</span>
+        <strong>Arunkumar</strong>
+      </div>
+      <p>
+        Today, I am a software developer, and I credit a significant part
+        of my success to the solid foundation laid by this course.
+      </p>
+      <a href="#">View this Java course ➜</a>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="testimonial-card">
+      <div class="user">
+        <span class="avatar">S</span>
+        <strong>Suriya</strong>
+      </div>
+      <p>
+        This has helped me so much in my career...I joined as a frontend
+        engineer and eventually transitioned to full stack engineer with
+        the help of this course.
+      </p>
+      <a href="#">View this full stack deve... ➜</a>
+    </div>
+
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Investors</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>In- Demand careers</h4>
+      <ul>
+        <li><a href="#">Data Scientist</a></li>
+        <li><a href="#">Full Stack Web Developer</a></li>
+        <li><a href="#">Cloud Engineer</a></li>
+        <li><a href="#">Project Manager</a></li>
+        <li><a href="#">Game Developer</a></li>
+        <li><a href="#">See all Career Accelerators</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Subjects</h4>
+      <ul>
+        <li><a href="#">AI</a></li>
+        <li><a href="#">Cloud computing</a></li>
+        <li><a href="#">Code foundations</a></li>
+        <li><a href="#">Computer science</a></li>
+        <li><a href="#">Cybersecurity</a></li>
+        <li><a href="#">Data analytics</a></li>
+        <li><a href="#">Data science</a></li>
+        <li><a href="#">Data visualization</a></li>
+        <li><a href="#">Developer tools</a></li>
+        <li><a href="#">DevOps</a></li>
+        <li><a href="#">Game development</a></li>
+        <li><a href="#">IT</a></li>
+        <li><a href="#">Machine learning</a></li>
+        <li><a href="#">Math</a></li>
+        <li><a href="#">Mobile development</a></li>
+        <li><a href="#">Web design</a></li>
+        <li><a href="#">Web development</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Discover Webwave</h4>
+      <ul>
+        <li><a href="#">Get the app</a></li>
+        <li><a href="#">Teach on webwave</a></li>
+        <li><a href="#">Plans and Pricing</a></li>
+        <li><a href="#">Affiliate</a></li>
+        <li><a href="#">Help and Support</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal & Accessibility</h4>
+      <ul>
+        <li><a href="#">Accessibility statement</a></li>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">Sitemap</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+
+
+</body>
+</html>
